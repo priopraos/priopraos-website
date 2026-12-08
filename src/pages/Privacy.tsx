@@ -25,7 +25,7 @@ const Privacy = () => {
       <section className="relative py-20 lg:py-28 bg-gradient-to-b from-white via-gray-50/60 to-white overflow-hidden">
         <div className="relative max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-gray-600 leading-relaxed space-y-12 text-base">
-              <div className="rounded-xl border border-gray-200 bg-gray-50/80 p-6 sm:p-8 space-y-3 text-sm">
+              <dl className="rounded-xl border border-gray-200 bg-gray-50/80 p-6 sm:p-8 space-y-3 text-sm">
                 <MetaRow label="Document:" value="Privacy Policy: prioraos.com" />
                 <MetaRow label="Version:" value="1.2" />
                 <MetaRow label="Last Updated:" value={LAST_UPDATED} />
@@ -34,7 +34,7 @@ const Privacy = () => {
                 <MetaRow label="Company No.:" value="14688210" />
                 <MetaRow label="ICO Registration:" value="ZC159864" />
                 <MetaRow label="Registered Office:" value="London, England" />
-              </div>
+              </dl>
 
               <p className="text-left md:text-justify">
                 This Privacy Policy explains how PrioraOS Ltd collects, uses, stores, and protects personal data through prioraos.com. If you are a Locum Station provider or clinician, the Locum Station Privacy Policy at{' '}
@@ -228,7 +228,7 @@ const Privacy = () => {
 function MetaRow({ label, value }: { label: string; value: string }) {
   return (
     <div className="flex flex-col sm:flex-row sm:gap-4 border-b border-gray-200/80 last:border-0 pb-2 last:pb-0">
-      <dt className="text-gray-500 font-medium shrink-0 sm:w-40">{label}</dt>
+      <dt className="text-gray-600 font-medium shrink-0 sm:w-40">{label}</dt>
       <dd className="text-gray-900">{value}</dd>
     </div>
   );
