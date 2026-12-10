@@ -1,7 +1,7 @@
 import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom';
 import { useEffect, useState } from 'react';
 import Header from './components/Header';
-import Footer from './components/Footer';
+import Footer, { safeSocialLinks, type SocialLink } from './components/Footer';
 import Home from './pages/Home';
 import TheEngine from './pages/TheEngine';
 import Global from './pages/Global';
@@ -34,6 +34,8 @@ function ScrollToTop() {
 
 function App() {
   const [maintenance, setMaintenance] = useState(false);
+  // Footer links switched on in Locum Station's Admin; none if the status cannot be read.
+  const [socialLinks, setSocialLinks] = useState<SocialLink[]>([]);
 
   useEffect(() => {
     let cancelled = false;
@@ -41,8 +43,16 @@ function App() {
     const check = () => {
       fetch(STATUS_URL, { cache: 'no-store' })
         .then(r => r.json())
-        .then(d => { if (!cancelled) setMaintenance(!!d.maintenance_mode); })
-        .catch(() => { if (!cancelled) setMaintenance(false); });
+        .then(d => {
+          if (cancelled) return;
+          setMaintenance(!!d.maintenance_mode);
+          setSocialLinks(safeSocialLinks(d.social_links));
+        })
+        .catch(() => {
+          if (cancelled) return;
+          setMaintenance(false);
+          setSocialLinks([]);
+        });
     };
 
     check();
@@ -69,7 +79,7 @@ function App() {
           {Methods && <Route path="/methods" element={<Suspense fallback={null}><Methods /></Suspense>} />}
           <Route path="*" element={<NotFound />} />
         </Routes>
-        <Footer />
+        <Footer socialLinks={socialLinks} />
       </div>
     </BrowserRouter>
   );
